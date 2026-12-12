@@ -47,3 +47,7 @@ The integration tests require their configured dependencies. Review the test fix
 - Document failure modes and operational constraints before any deployment.
 
 Do not expose this development application to untrusted traffic until a full security review and validation are complete.
+
+## Hardening progress
+
+OTP generation now uses a cryptographic random number generator; CORS executes before authentication and authorization. These changes do not establish secure OTP lifecycle or production readiness. See [validation roadmap](docs/security-validation.md) for remaining work. Execution of integration tests is pending.

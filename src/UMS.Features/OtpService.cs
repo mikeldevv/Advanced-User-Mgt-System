@@ -1,10 +1,10 @@
+using System.Security.Cryptography;
 using UMS.Contracts;
 
 namespace UMS.Features;
 
 public class OtpService : IOtpService
 {
-    private static readonly Random GenerateRandomToken = new();
     private readonly ICache _cache;
     private readonly IEmailService _emailService;
 
@@ -41,18 +41,8 @@ public class OtpService : IOtpService
         return cachedOtp?.Value == otp;
     }
 
-    private string CreateRandomToken()
-    {
-        int CreateRandomNumber(int min, int max)
-        {
-            lock (GenerateRandomToken)
-            {
-                return GenerateRandomToken.Next(min, max);
-            }
-        }
-
-        return CreateRandomNumber(100000, 999999).ToString("D6");
-    }
+    private static string CreateRandomToken() =>
+        RandomNumberGenerator.GetInt32(100000, 1000000).ToString("D6");
 
     private async Task SendOtpByEmail(string emailAddress, string otp, TimeSpan otpValidityDuration)
     {
